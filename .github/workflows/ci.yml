@@ -1,0 +1,39 @@
+name: GameTable QA Lint CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-and-demo:
+    name: Pytest Suite & Self-Lint Demo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest & package
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          pip install -e .
+
+      - name: Run unit & integration tests
+        run: pytest -v
+
+      - name: Validate clean RPG example tables (must pass)
+        run: |
+          gametable-lint examples/clean_rpg/rules.json --md-out clean_summary.md
+          cat clean_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify buggy RPG example catches all intentional QA defects
+        run: |
+          python -c "from pathlib import Path; from gametable_lint import run_lint; r = run_lint(Path('examples/buggy_rpg/rules.json')); assert not r.passed and r.error_count >= 7, f'Expected >=7 errors, got {r.error_count}'; print(f'Verified: caught {r.error_count} intentional config bugs!')"

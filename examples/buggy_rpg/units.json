@@ -1,0 +1,24 @@
+{
+  "units": [
+    {
+      "id": "hero_01",
+      "name": "Zero-Speed Crash Unit",
+      "element": "physical",
+      "max_hp": 1200,
+      "atk": 250,
+      "spd": 0,
+      "crit_rate": 1.35,
+      "sprite": "sprites/does_not_exist.png",
+      "skills": { "basic": "blade_basic", "ult": "undefined_ult_skill" }
+    },
+    {
+      "id": "hero_01",
+      "name": "Duplicate ID Unit",
+      "element": "unknown_elem",
+      "max_hp": -100,
+      "atk": 200,
+      "spd": 100,
+      "crit_rate": 0.2
+    }
+  ]
+}

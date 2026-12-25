@@ -1,0 +1,5 @@
+{
+  "bleed_dot": { "name": "Bleed DoT", "type": "debuff", "max_stacks": 5 },
+  "atk_up": { "name": "ATK Boost", "type": "buff", "max_stacks": 1 },
+  "shield_wall": { "name": "Shield Wall", "type": "buff", "max_stacks": 1 }
+}

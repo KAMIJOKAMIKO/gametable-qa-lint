@@ -1,0 +1,26 @@
+{
+  "units": [
+    {
+      "id": "hero_blade",
+      "name": "Crimson Blade",
+      "element": "physical",
+      "max_hp": 1200,
+      "atk": 280,
+      "spd": 115,
+      "crit_rate": 0.25,
+      "sprite": "sprites/hero_blade.txt",
+      "skills": { "basic": "blade_basic", "skill": "blade_skill", "ult": "blade_ult" }
+    },
+    {
+      "id": "boss_warden",
+      "name": "Iron Warden",
+      "element": "quantum",
+      "max_hp": 6800,
+      "atk": 520,
+      "spd": 108,
+      "crit_rate": 0.08,
+      "sprite": "sprites/boss_warden.txt",
+      "pattern": ["boss_claw", "boss_roar"]
+    }
+  ]
+}

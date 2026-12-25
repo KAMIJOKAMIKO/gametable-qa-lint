@@ -1,0 +1,6 @@
+entry_id,pool_id,item_id,drop_rate
+drop_01,boss_chest,relic_ssr,0.15
+drop_02,boss_chest,relic_sr,0.35
+drop_03,boss_chest,relic_r,0.50
+drop_04,daily_chest,gold_pack,0.60
+drop_05,daily_chest,exp_book,0.40

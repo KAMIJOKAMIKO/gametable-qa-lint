@@ -1,0 +1,61 @@
+{
+  "project_name": "Starblade RPG (Clean Example)",
+  "tables": {
+    "buffs": {
+      "file": "buffs.json",
+      "id_field": "id",
+      "required_fields": ["name", "type"],
+      "enums": { "type": ["buff", "debuff"] },
+      "ranges": { "max_stacks": { "min": 1, "max": 99 } }
+    },
+    "skills": {
+      "file": "skills.json",
+      "id_field": "id",
+      "required_fields": ["kind", "target_type", "atk_ratio"],
+      "enums": {
+        "kind": ["ally_skill", "enemy_skill"],
+        "target_type": ["opponent_single", "opponent_blast", "opponent_all", "ally_single", "ally_all", "self"]
+      },
+      "ranges": { "atk_ratio": { "min": 0.0, "max": 10.0 } },
+      "foreign_keys": [
+        { "field": "apply_buff.buff_id", "ref_table": "buffs", "mode": "scalar", "optional": true }
+      ],
+      "conditional_rules": [
+        {
+          "name": "enemy_attack_must_target_opponent",
+          "severity": "ERROR",
+          "when": { "kind": { "eq": "enemy_skill" }, "atk_ratio": { "gt": 0 } },
+          "assert": { "target_type": { "regex": "^opponent_" } },
+          "message": "Enemy damage skill must target opponent_* (prevents friendly-fire semantic bug)"
+        }
+      ]
+    },
+    "units": {
+      "file": "units.json",
+      "record_path": "units",
+      "id_field": "id",
+      "required_fields": ["name", "element", "max_hp", "atk", "spd"],
+      "enums": { "element": ["physical", "fire", "ice", "quantum", "imaginary"] },
+      "ranges": {
+        "max_hp": { "gt": 0 },
+        "atk": { "gt": 0 },
+        "spd": { "gt": 0, "max": 500 },
+        "crit_rate": { "min": 0.0, "max": 1.0 }
+      },
+      "asset_paths": ["sprite"],
+      "foreign_keys": [
+        { "field": "skills", "ref_table": "skills", "mode": "dict_values", "optional": true },
+        { "field": "pattern", "ref_table": "skills", "mode": "list", "optional": true }
+      ]
+    },
+    "drops": {
+      "file": "drops.csv",
+      "id_field": "entry_id",
+      "required_fields": ["pool_id", "item_id", "drop_rate"],
+      "ranges": { "drop_rate": { "gt": 0, "max": 1.0 } },
+      "group_sum_checks": [
+        { "group_by": "pool_id", "sum_field": "drop_rate", "expected_sum": 1.0, "tolerance": 0.0001 }
+      ]
+    }
+  }
+}

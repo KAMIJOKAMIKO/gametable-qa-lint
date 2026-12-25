@@ -1,0 +1,8 @@
+{
+  "blade_basic": { "kind": "ally_skill", "target_type": "opponent_single", "atk_ratio": 1.0, "sp_delta": 1 },
+  "blade_skill": { "kind": "ally_skill", "target_type": "opponent_blast", "atk_ratio": 1.8, "sp_delta": -1, "apply_buff": { "buff_id": "bleed_dot", "turns": 2 } },
+  "blade_ult": { "kind": "ally_skill", "target_type": "opponent_all", "atk_ratio": 2.4, "sp_delta": 0 },
+  "guard_shield": { "kind": "ally_skill", "target_type": "ally_all", "atk_ratio": 0.0, "sp_delta": -1, "apply_buff": { "buff_id": "shield_wall", "turns": 2 } },
+  "boss_claw": { "kind": "enemy_skill", "target_type": "opponent_single", "atk_ratio": 1.25, "sp_delta": 0 },
+  "boss_roar": { "kind": "enemy_skill", "target_type": "self", "atk_ratio": 0.0, "sp_delta": 0, "apply_buff": { "buff_id": "atk_up", "turns": 2 } }
+}

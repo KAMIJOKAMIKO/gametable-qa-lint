@@ -1,0 +1,9 @@
+{
+  "blade_basic": { "kind": "ally_skill", "target_type": "opponent_single", "atk_ratio": 1.0 },
+  "boss_friendly_fire": {
+    "kind": "enemy_skill",
+    "target_type": "ally_single",
+    "atk_ratio": 1.4,
+    "apply_buff": { "buff_id": "missing_poison_buff", "turns": 2 }
+  }
+}
