@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gametable-qa-lint"
+version = "1.0.0"
+description = "Zero-dependency static QA linter for RPG & turn-based game JSON/CSV config tables."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "KAMIJOKAMIKO" }]
+keywords = ["game-qa", "config-validation", "rpg", "linter", "testing", "data-driven"]
+
+[project.scripts]
+gametable-lint = "gametable_lint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gametable_lint*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
